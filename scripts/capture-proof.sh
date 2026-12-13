@@ -87,6 +87,12 @@ if [ "$MODE" = cloud ]; then
   } 2>&1 | redact > "$P/logs/lambda-invoke.txt"
 fi
 
+if [ "$MODE" = local ]; then
+  echo "== GitHub Actions runs on main (public page)"
+  bash scripts/playwright.sh bridge "$ROOT/$P/screenshots" \
+    '[{"url":"https://github.com/mini4141/aws-sre-slo-lab/actions/workflows/ci.yml?query=branch%3Amain","out":"03-ci.png","wait":4000}]'
+fi
+
 echo "== dashboard after recovery"
 shots "[{\"url\":\"$GRAFANA$DASH\",\"out\":\"${PREFIX}02-grafana.png\",\"wait\":8000},{\"url\":\"$ALERTM/#/alerts?silenced=false&inhibited=false&active=true\",\"out\":\"${PREFIX}07-alertmanager-resolved.png\"}]"
 echo "proof captured in $P"

@@ -62,7 +62,6 @@ Resources:
 
   Function:
     Type: AWS::Lambda::Function
-    DependsOn: LogGroup
     Properties:
       FunctionName: aws-sre-slo-lab-checks
       Runtime: python3.12

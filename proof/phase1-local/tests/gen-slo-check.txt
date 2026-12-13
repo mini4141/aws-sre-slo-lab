@@ -1,0 +1,19 @@
+Unable to find image 'python:3.12.8-slim' locally
+3.12.8-slim: Pulling from library/python
+260bd0d7f5c0: Pulling fs layer
+098e41244522: Pulling fs layer
+c29f5b76f736: Pulling fs layer
+4e22988d3ed3: Pulling fs layer
+260bd0d7f5c0: Download complete
+098e41244522: Download complete
+d8536aae4c1b: Download complete
+713db4bab7e6: Download complete
+4e22988d3ed3: Download complete
+c29f5b76f736: Download complete
+c29f5b76f736: Pull complete
+098e41244522: Pull complete
+4e22988d3ed3: Pull complete
+260bd0d7f5c0: Pull complete
+Digest: sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0
+Status: Downloaded newer image for python:3.12.8-slim
+
