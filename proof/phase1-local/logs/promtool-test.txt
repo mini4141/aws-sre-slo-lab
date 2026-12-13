@@ -1,0 +1,39 @@
+Unable to find image 'prom/prometheus:v3.1.0' locally
+v3.1.0: Pulling from prom/prometheus
+21fef47de6b8: Pulling fs layer
+8faccf8621bd: Pulling fs layer
+c5d55cdd4901: Pulling fs layer
+9fa9226be034: Pulling fs layer
+1617e25568b2: Pulling fs layer
+343344cc83ef: Pulling fs layer
+bc4feeb9f815: Pulling fs layer
+935b618cedfb: Pulling fs layer
+5223fd66c357: Pulling fs layer
+e4517b9a2fa7: Pulling fs layer
+21fef47de6b8: Download complete
+8faccf8621bd: Download complete
+c5d55cdd4901: Download complete
+bc4feeb9f815: Download complete
+e4517b9a2fa7: Download complete
+1617e25568b2: Download complete
+343344cc83ef: Download complete
+9fa9226be034: Download complete
+9fa9226be034: Pull complete
+1617e25568b2: Pull complete
+5223fd66c357: Download complete
+935b618cedfb: Download complete
+5223fd66c357: Pull complete
+c5d55cdd4901: Pull complete
+bc4feeb9f815: Pull complete
+343344cc83ef: Pull complete
+935b618cedfb: Pull complete
+21fef47de6b8: Pull complete
+8faccf8621bd: Pull complete
+e4517b9a2fa7: Pull complete
+Digest: sha256:6559acbd5d770b15bb3c954629ce190ac3cbbdb2b7f1c30f0385c4e05104e218
+Status: Downloaded newer image for prom/prometheus:v3.1.0
+Checking observability/rules/slo-rules.yml
+  SUCCESS: 16 rules found
+
+  SUCCESS
+

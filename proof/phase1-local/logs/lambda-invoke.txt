@@ -1,0 +1,6 @@
+{"level":"INFO","logger":"checks","msg":"check handled {"payment_id": "b3c07f07-2ab0-45d5-b663-8e52d5ad95ea", "verdict": "ok"}"}
+{"level":"INFO","logger":"checks","msg":"check handled {"payment_id": "13c70978-9326-4cdd-b117-187be4c184ce", "verdict": "ok"}"}
+{"level":"INFO","logger":"checks","msg":"check handled {"payment_id": "6f0de93d-5301-4c19-9485-6470e08dacfd", "verdict": "review"}"}
+{"level":"INFO","logger":"checks","msg":"check handled {"payment_id": "df84fab0-cb33-46e9-bfbd-a0193107b6f0", "verdict": "ok"}"}
+{"level":"INFO","logger":"checks","msg":"check handled {"payment_id": "4e390d44-25dc-49fa-9698-0ce76b72e5f6", "verdict": "ok"}"}
+{"level":"INFO","logger":"checks","msg":"check handled {"payment_id": "191ecc35-8fbc-4377-b421-400d3dac4f91", "verdict": "ok"}"}

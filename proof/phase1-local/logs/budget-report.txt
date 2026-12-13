@@ -1,0 +1,4 @@
+Error budget report, last 3m (SLO window 30d)
+slo            objective  requests     bad  error ratio  burn rate  30d budget used
+availability       99.5%      1769     430       0.2432     48.64x           0.338%
+latency            95.0%      1778       0       0.0000       0.0x             0.0%
