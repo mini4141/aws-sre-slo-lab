@@ -1,0 +1,156 @@
+# 2026-12-13T16:15:31Z region ap-southeast-2, everything tagged Project=aws-sre-slo-lab
+
+# terraform output (state local, not in git)
+app_role_arn = "arn:aws:iam::<account-id>:role/aws-sre-slo-lab-app"
+checks_queue_name = "aws-sre-slo-lab-checks"
+cluster_name = "aws-sre-slo-lab"
+ecr_repository = "<account-id>.dkr.ecr.ap-southeast-2.amazonaws.com/aws-sre-slo-lab/payments"
+postgres_endpoint = "aws-sre-slo-lab.c7uuag6y6eil.ap-southeast-2.rds.amazonaws.com"
+redis_endpoint = "aws-sre-slo-lab.vlybpc.0001.apse2.cache.amazonaws.com"
+region = "ap-southeast-2"
+results_bucket = "aws-sre-slo-lab-results-b58d90"
+
+# EKS
+{
+    "name": "aws-sre-slo-lab",
+    "version": "1.35",
+    "status": "ACTIVE",
+    "logging": [
+        "api",
+        "audit"
+    ]
+}
+NODEGROUPS	default
+NAME                                              TYPE        VERSION                ZONE
+ip-10-63-12-101.ap-southeast-2.compute.internal   t3.medium   v1.35.11-eks-ea69a9e   ap-southeast-2a
+
+# RDS PostgreSQL
+----------------------------------------
+|          DescribeDBInstances         |
++---------------------+----------------+
+|  class              |  db.t4g.micro  |
+|  deletionProtection |  False         |
+|  engine             |  postgres      |
+|  multiAZ            |  False         |
+|  public             |  False         |
+|  status             |  available     |
+|  version            |  16.13         |
++---------------------+----------------+
+
+# ElastiCache Redis
+----------------------------------------------------------------
+|                     DescribeCacheClusters                    |
++--------+-------------------+--------+------------+-----------+
+| engine |       node        | nodes  |  status    |  version  |
++--------+-------------------+--------+------------+-----------+
+|  redis |  cache.t4g.micro  |  1     |  available |  7.1.0    |
++--------+-------------------+--------+------------+-----------+
+
+# ECR
+----------------------------------------------------------
+|                     DescribeImages                     |
++-----------------------------------+-----------+--------+
+|              pushed               |  sizeMB   |  tag   |
++-----------------------------------+-----------+--------+
+|  2026-12-13T23:12:43.241000+07:00 |  74497789 |  None  |
+|  2026-12-13T23:12:43.236000+07:00 |  1649     |  None  |
+|  2026-12-13T23:12:44.028000+07:00 |  74497789 |  1     |
++-----------------------------------+-----------+--------+
+
+# SQS, Lambda (CloudFormation stack aws-sre-slo-lab-async)
+{
+    "status": "CREATE_COMPLETE",
+    "tags": [
+        {
+            "Key": "Project",
+            "Value": "aws-sre-slo-lab"
+        },
+        {
+            "Key": "Owner",
+            "Value": "alvieirvansyah"
+        },
+        {
+            "Key": "ManagedBy",
+            "Value": "cloudformation"
+        },
+        {
+            "Key": "Ephemeral",
+            "Value": "true"
+        }
+    ]
+}
+----------------------------------------------------
+|             GetFunctionConfiguration             |
++----------+---------------------------------------+
+|  handler |  checks.lambda_handler                |
+|  logGroup|  /aws/lambda/aws-sre-slo-lab-checks   |
+|  memoryMB|  128                                  |
+|  runtime |  python3.12                           |
++----------+---------------------------------------+
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "RedrivePolicy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:ap-southeast-2:<account-id>:aws-sre-slo-lab-checks-dlq\",\"maxReceiveCount\":3}"
+    }
+}
+
+# S3
+Total Objects: 1
+   Total Size: 809
+
+# CloudWatch log groups
+/aws/eks/aws-sre-slo-lab/cluster	1
+/aws/lambda/aws-sre-slo-lab-checks	1
+
+# IAM (IRSA role for the payments service account)
+{
+    "name": "aws-sre-slo-lab-app",
+    "tags": [
+        {
+            "Key": "Owner",
+            "Value": "alvieirvansyah"
+        },
+        {
+            "Key": "Project",
+            "Value": "aws-sre-slo-lab"
+        },
+        {
+            "Key": "Ephemeral",
+            "Value": "true"
+        },
+        {
+            "Key": "ManagedBy",
+            "Value": "terraform"
+        }
+    ]
+}
+{"eks.amazonaws.com/role-arn":"arn:aws:iam::<account-id>:role/aws-sre-slo-lab-app","meta.helm.sh/release-name":"payments","meta.helm.sh/release-namespace":"payments"}
+
+# tagging API: everything tagged Project=aws-sre-slo-lab
+arn:aws:ec2:ap-southeast-2:<account-id>:launch-template/lt-0bc43bfbb4a6572b1
+arn:aws:ec2:ap-southeast-2:<account-id>:subnet/subnet-01f7f42981d7cd1db
+arn:aws:ec2:ap-southeast-2:<account-id>:volume/vol-0f72172e1a02da35c
+arn:aws:ecr:ap-southeast-2:<account-id>:repository/aws-sre-slo-lab/payments
+arn:aws:logs:ap-southeast-2:<account-id>:log-group:/aws/eks/aws-sre-slo-lab/cluster
+arn:aws:ec2:ap-southeast-2:<account-id>:instance/i-09b2ad9d8a711fff9
+arn:aws:eks:ap-southeast-2:<account-id>:addon/aws-sre-slo-lab/coredns/a0d13814-8960-f95b-01c9-0edea2189d4f
+arn:aws:logs:ap-southeast-2:<account-id>:log-group:/aws/lambda/aws-sre-slo-lab-checks
+arn:aws:rds:ap-southeast-2:<account-id>:db:aws-sre-slo-lab
+arn:aws:ec2:ap-southeast-2:<account-id>:subnet/subnet-06a3297d3ba23f6ca
+arn:aws:eks:ap-southeast-2:<account-id>:cluster/aws-sre-slo-lab
+arn:aws:s3:::aws-sre-slo-lab-results-b58d90
+arn:aws:cloudformation:ap-southeast-2:<account-id>:stack/aws-sre-slo-lab-async/9f3496f0-f70f-11f1-bae1-02fff783129b
+arn:aws:ec2:ap-southeast-2:<account-id>:security-group/sg-07e08564b8f1cbea6
+arn:aws:eks:ap-southeast-2:<account-id>:nodegroup/aws-sre-slo-lab/default/26d13813-ea9c-78eb-0c1f-41f8c7204af6
+arn:aws:elasticache:ap-southeast-2:<account-id>:subnetgroup:aws-sre-slo-lab
+arn:aws:sqs:ap-southeast-2:<account-id>:aws-sre-slo-lab-checks-dlq
+arn:aws:lambda:ap-southeast-2:<account-id>:event-source-mapping:c89da1cf-ba32-4bba-b36d-5fe116847508
+arn:aws:ec2:ap-southeast-2:<account-id>:route-table/rtb-074379c69d7d8ad09
+arn:aws:ec2:ap-southeast-2:<account-id>:vpc/vpc-027119fc852f61c90
+arn:aws:eks:ap-southeast-2:<account-id>:addon/aws-sre-slo-lab/vpc-cni/fcd13813-d869-d01b-a8f1-bf67d749f8b8
+arn:aws:eks:ap-southeast-2:<account-id>:addon/aws-sre-slo-lab/kube-proxy/5ed13814-8961-d953-b542-f94be42b82e7
+arn:aws:elasticache:ap-southeast-2:<account-id>:cluster:aws-sre-slo-lab
+arn:aws:lambda:ap-southeast-2:<account-id>:function:aws-sre-slo-lab-checks
+arn:aws:ec2:ap-southeast-2:<account-id>:internet-gateway/igw-00fae758239e3d750
+arn:aws:rds:ap-southeast-2:<account-id>:subgrp:aws-sre-slo-lab
+arn:aws:sqs:ap-southeast-2:<account-id>:aws-sre-slo-lab-checks

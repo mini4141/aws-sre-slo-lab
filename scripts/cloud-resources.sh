@@ -16,7 +16,7 @@ P=proof/phase2-cloud; mkdir -p "$P"
   echo; echo "# ElastiCache Redis"
   aws elasticache describe-cache-clusters --cache-cluster-id "$PROJECT" --query 'CacheClusters[0].{node:CacheNodeType,engine:Engine,version:EngineVersion,nodes:NumCacheNodes,status:CacheClusterStatus}' --output table
   echo; echo "# ECR"
-  aws ecr describe-images --repository-name "$PROJECT/payments" --query 'imageDetails[].{tags:join(`,`,imageTags),pushed:imagePushedAt,sizeMB:imageSizeInBytes}' --output table
+  aws ecr describe-images --repository-name "$PROJECT/payments" --query 'imageDetails[].{tag:imageTags[0],pushed:imagePushedAt,sizeMB:imageSizeInBytes}' --output table || true
   echo; echo "# SQS, Lambda (CloudFormation stack $STACK)"
   aws cloudformation describe-stacks --stack-name "$STACK" --query 'Stacks[0].{status:StackStatus,tags:Tags}' --output json
   aws lambda get-function-configuration --function-name aws-sre-slo-lab-checks --query '{runtime:Runtime,memoryMB:MemorySize,handler:Handler,logGroup:LoggingConfig.LogGroup}' --output table

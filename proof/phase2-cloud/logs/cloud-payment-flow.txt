@@ -1,0 +1,27 @@
+POST /payments -> 201
+{
+  "id": "9f86d8ca-6397-475e-a084-423ff700dd67",
+  "amount": "42.00",
+  "currency": "EUR",
+  "status": "created",
+  "created_at": "2026-12-13T16:16:37.409888+00:00"
+}
+GET /payments/{id} -> 200 (served from the Redis cache)
+PostgreSQL row: (UUID('9f86d8ca-6397-475e-a084-423ff700dd67'), Decimal('42.00'), 'EUR', 'checked')  (status 'checked' = the worker consumed the RabbitMQ message)
+Redis key payment:9f86d8ca-6397-475e-a084-423ff700dd67 ttl=58s
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/srv/tools/flow_check.py", line 36, in <module>
+RabbitMQ queue checks: 0 waiting
+    main()
+  File "/srv/tools/flow_check.py", line 30, in main
+    depth = channel.queue_declare(queue=queue, durable=True, passive=True).method.message_count
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pika/adapters/blocking_connection.py", line 2524, in queue_declare
+    self._flush_output(declare_ok_result.is_ready)
+  File "/usr/local/lib/python3.12/site-packages/pika/adapters/blocking_connection.py", line 1357, in _flush_output
+    raise self._closing_reason  # pylint: disable=E0702
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+pika.exceptions.ChannelClosedByBroker: (404, "NOT_FOUND - no queue 'checks-async' in vhost '/'")
+command terminated with exit code 1

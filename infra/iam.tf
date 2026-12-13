@@ -1,4 +1,4 @@
-# IRSA: the payments service account (payments/payments) may send to the SQS checks queue, nothing else.
+# IRSA: the payments service account (payments/payments) may send to the SQS checks queue and read its depth, nothing else.
 # IAM does not check the thumbprint for EKS OIDC issuers; a fixed value avoids the tls provider.
 data "aws_caller_identity" "current" {}
 
@@ -36,6 +36,6 @@ resource "aws_iam_role_policy" "app" {
   role = aws_iam_role.app.id
   policy = jsonencode({
     Version   = "2012-10-17"
-    Statement = [{ Effect = "Allow", Action = ["sqs:SendMessage", "sqs:GetQueueUrl"], Resource = local.queue_arn }]
+    Statement = [{ Effect = "Allow", Action = ["sqs:SendMessage", "sqs:GetQueueUrl", "sqs:GetQueueAttributes"], Resource = local.queue_arn }]
   })
 }

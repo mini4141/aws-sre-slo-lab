@@ -18,7 +18,7 @@ ROLE="$(out app_role_arn)"; QUEUE="$(out checks_queue_name)"
 
 log "CloudFormation: SQS queue and Lambda (code package to S3 first)"
 CODE_KEY="code/checks-$(git rev-parse --short HEAD)-$(sha1sum lambda/checks.py | cut -c1-8).zip"
-(cd lambda && python -m zipfile -c "$ROOT/.local/checks.zip" checks.py)
+(cd lambda && python -m zipfile -c "$(winpath "$ROOT/.local/checks.zip")" checks.py)
 aws s3 cp .local/checks.zip "s3://$BUCKET/$CODE_KEY" --only-show-errors
 aws cloudformation deploy --stack-name "$STACK" --template-file "$(winpath "$ROOT/infra/cfn/async.yaml")" \
   --capabilities CAPABILITY_NAMED_IAM --no-fail-on-empty-changeset \
@@ -34,8 +34,9 @@ QUEUE_URL="$(aws cloudformation describe-stacks --stack-name "$STACK" --query "S
 
 log "push the image to ECR"
 aws ecr get-login-password | docker login --username AWS --password-stdin "${ECR%%/*}" >/dev/null
-docker build -q --target runtime -t "$ECR:1" . >/dev/null
-docker push "$ECR:1" 2>&1 | tail -1
+TAG="$(git rev-parse --short HEAD)"
+docker build -q --target runtime -t "$ECR:$TAG" . >/dev/null
+docker push "$ECR:$TAG" 2>&1 | tail -1
 
 log "kubeconfig, namespace and the connection secret"
 aws eks update-kubeconfig --name "$CLUSTER" --kubeconfig "$KUBECONFIG" >/dev/null
@@ -50,7 +51,7 @@ kubectl -n payments create secret generic payments-env \
 
 log "helm install"
 helm upgrade --install payments charts/payments -n payments --wait --timeout 12m \
-  --set "image.repository=$ECR" --set image.tag=1 --set image.pullPolicy=Always \
+  --set "image.repository=$ECR" --set "image.tag=$TAG" --set image.pullPolicy=Always \
   --set datastores.enabled=false --set secrets.create=false --set "serviceAccount.roleArn=$ROLE"
 kubectl -n payments get pods -o wide | cut -c1-110 | tee "$P/logs/pods.txt"
 printf 'ECR=%s\nBUCKET=%s\nCLUSTER=%s\nQUEUE_URL=%s\n' "$ECR" "$BUCKET" "$CLUSTER" "$QUEUE_URL" > .local/cloud-names.env

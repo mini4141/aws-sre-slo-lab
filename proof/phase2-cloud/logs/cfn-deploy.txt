@@ -1,0 +1,28 @@
+# aws cloudformation deploy --stack-name aws-sre-slo-lab-async --template-file infra/cfn/async.yaml
+
+Waiting for changeset to be created..
+Waiting for stack create/update to complete
+Successfully created/updated stack - aws-sre-slo-lab-async
+
+# stack resources
+---------------------------------------------------------------------------
+|                         DescribeStackResources                          |
++-----------------+-----------------------------------+-------------------+
+|  ChecksQueue    |  AWS::SQS::Queue                  |  CREATE_COMPLETE  |
+|  DeadLetterQueue|  AWS::SQS::Queue                  |  CREATE_COMPLETE  |
+|  Function       |  AWS::Lambda::Function            |  CREATE_COMPLETE  |
+|  FunctionRole   |  AWS::IAM::Role                   |  CREATE_COMPLETE  |
+|  LogGroup       |  AWS::Logs::LogGroup              |  CREATE_COMPLETE  |
+|  QueueTrigger   |  AWS::Lambda::EventSourceMapping  |  CREATE_COMPLETE  |
++-----------------+-----------------------------------+-------------------+
+
+# outputs
+--------------------------------------------------------------------------------------------------
+|                                         DescribeStacks                                         |
++--------------+---------------------------------------------------------------------------------+
+|   OutputKey  |                                   OutputValue                                   |
++--------------+---------------------------------------------------------------------------------+
+|  FunctionName|  aws-sre-slo-lab-checks                                                         |
+|  QueueArn    |  arn:aws:sqs:ap-southeast-2:<account-id>:aws-sre-slo-lab-checks                 |
+|  QueueUrl    |  https://sqs.ap-southeast-2.amazonaws.com/<account-id>/aws-sre-slo-lab-checks   |
++--------------+---------------------------------------------------------------------------------+

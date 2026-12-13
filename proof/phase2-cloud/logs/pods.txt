@@ -1,0 +1,10 @@
+NAME                              READY   STATUS    RESTARTS   AGE   IP            NODE                       
+alertmanager-868576544c-m46vd     1/1     Running   0          66s   10.63.12.71   ip-10-63-12-101.ap-southeas
+grafana-5f4798cfcb-gv5h5          1/1     Running   0          65s   10.63.5.32    ip-10-63-12-101.ap-southeas
+loki-d45d6f894-wq4mg              1/1     Running   0          66s   10.63.12.64   ip-10-63-12-101.ap-southeas
+otel-collector-67b6955994-vzwzz   1/1     Running   0          66s   10.63.12.72   ip-10-63-12-101.ap-southeas
+payments-754f7d9478-w9cnm         1/1     Running   0          66s   10.63.12.70   ip-10-63-12-101.ap-southeas
+prometheus-64567f9fdb-d892w       1/1     Running   0          66s   10.63.12.68   ip-10-63-12-101.ap-southeas
+rabbitmq-6dc89ccd94-gnl26         1/1     Running   0          66s   10.63.5.33    ip-10-63-12-101.ap-southeas
+webhook-79489b8787-8f9sl          1/1     Running   0          66s   10.63.12.69   ip-10-63-12-101.ap-southeas
+worker-64ff477c96-56445           1/1     Running   0          66s   10.63.12.65   ip-10-63-12-101.ap-southeas

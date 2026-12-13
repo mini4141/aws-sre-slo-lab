@@ -1,6 +1,6 @@
 # Progress
 
-> Cloud window: not started.
+> Cloud window started 2026-12-13T15:57:09Z (terraform apply in `scripts/deploy.sh`); hard limit 2 h.
 
 ## Baseline (before the project was built, 2026-12-13T15:09Z)
 
