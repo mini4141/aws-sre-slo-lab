@@ -10,7 +10,7 @@ Successfully created/updated stack - aws-sre-slo-lab-async
 +-----------------+-----------------------------------+-------------------+
 |  ChecksQueue    |  AWS::SQS::Queue                  |  CREATE_COMPLETE  |
 |  DeadLetterQueue|  AWS::SQS::Queue                  |  CREATE_COMPLETE  |
-|  Function       |  AWS::Lambda::Function            |  CREATE_COMPLETE  |
+|  Function       |  AWS::Lambda::Function            |  UPDATE_COMPLETE  |
 |  FunctionRole   |  AWS::IAM::Role                   |  CREATE_COMPLETE  |
 |  LogGroup       |  AWS::Logs::LogGroup              |  CREATE_COMPLETE  |
 |  QueueTrigger   |  AWS::Lambda::EventSourceMapping  |  CREATE_COMPLETE  |

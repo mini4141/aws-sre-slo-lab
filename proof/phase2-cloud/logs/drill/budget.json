@@ -1,0 +1,1 @@
+[{"slo": "availability", "objective": 99.5, "lookback": "4m", "requests": 2381, "bad_requests": 683, "error_ratio": 0.287, "burn_rate": 57.41, "budget_consumed_pct": 0.532, "window": "30d"}, {"slo": "latency", "objective": 95.0, "lookback": "4m", "requests": 2381, "bad_requests": 0, "error_ratio": 0.0, "burn_rate": 0.0, "budget_consumed_pct": 0.0, "window": "30d"}]

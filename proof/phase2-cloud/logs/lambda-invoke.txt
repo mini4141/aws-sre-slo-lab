@@ -1,0 +1,27 @@
+# payments send each check to SQS 'aws-sre-slo-lab-checks'; the Lambda (SQS trigger) logs it and writes s3://<bucket>/checks/<id>.json
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0"
+    }
+}
+
+results in S3:
+2668
+
+three of them:
+{"payment_id": "0001af19-ef2d-4a43-9946-1b2c1a3d9e57", "verdict": "ok"}
+{"payment_id": "00224a51-1fc8-49bc-86fc-9e22dcc9ae96", "verdict": "ok"}
+{"payment_id": "0025a60b-6157-4d70-947c-d64dd0e41bcb", "verdict": "ok"}
+
+Lambda log lines (CloudWatch Logs /aws/lambda/aws-sre-slo-lab-checks):
+[
+    "{\"timestamp\": \"2026-12-13T16:17:03Z\", \"level\": \"INFO\", \"message\": \"check handled {\\\"payment_id\\\": \\\"9f86d8ca-6397-475e-a084-423ff700dd67\\\", \\\"verdict\\\": \\\"ok\\\"}\", \"logger\": \"checks\", \"requestId\": \"a4a4e3b2-6160-5beb-9bcf-802aa64470a3\"}\n",
+    "{\"timestamp\": \"2026-12-13T16:21:41Z\", \"level\": \"INFO\", \"message\": \"check handled {\\\"payment_id\\\": \\\"56a912b1-c66b-44a7-9824-c605ef9806ec\\\", \\\"verdict\\\": \\\"ok\\\"}\", \"logger\": \"checks\", \"requestId\": \"1ece2d0f-cdc1-5a82-8a2d-4e9705fd6d4c\"}\n",
+    "{\"timestamp\": \"2026-12-13T16:22:09Z\", \"level\": \"INFO\", \"message\": \"check handled {\\\"payment_id\\\": \\\"882ddd76-8ed3-4558-a945-a4fb30d0fd60\\\", \\\"verdict\\\": \\\"ok\\\"}\", \"logger\": \"checks\", \"requestId\": \"5f04fd7e-2d12-5ee6-9d08-9ee6e54988b6\"}\n",
+    "{\"timestamp\": \"2026-12-13T16:22:09Z\", \"level\": \"INFO\", \"message\": \"check handled {\\\"payment_id\\\": \\\"fbba62d8-4837-4cde-aec5-487063406ec4\\\", \\\"verdict\\\": \\\"ok\\\"}\", \"logger\": \"checks\", \"requestId\": \"5f04fd7e-2d12-5ee6-9d08-9ee6e54988b6\"}\n",
+    "{\"timestamp\": \"2026-12-13T16:22:09Z\", \"level\": \"INFO\", \"message\": \"check handled {\\\"payment_id\\\": \\\"c76498f7-4f06-480f-984d-96f04fca1cae\\\", \\\"verdict\\\": \\\"ok\\\"}\", \"logger\": \"checks\", \"requestId\": \"5f04fd7e-2d12-5ee6-9d08-9ee6e54988b6\"}\n"
+]
+
+invocations in the last hour (CloudWatch metric):
+881.0

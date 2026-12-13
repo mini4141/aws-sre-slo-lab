@@ -1,0 +1,18 @@
+[16:21:57] drill (cloud): fault is off, resetting
+[16:22:05] baseline traffic for 60s
+[16:23:05] injecting 0.3 errors at 2026-12-13T16:23:05Z
+{"error_rate": 0.3}
+[16:24:46] page received by the webhook at 2026-12-13T16:24:43Z
+saved cloud-01-slo.png
+saved cloud-05-alertmanager-firing.png
+saved cloud-06-prometheus-alerts.png
+[16:26:48] reverting the fault at 2026-12-13T16:26:48Z (runbooks/high-burn-rate.md, step 3)
+{"error_rate": 0.0}
+Error budget report, last 4m (SLO window 30d)
+slo            objective  requests     bad  error ratio  burn rate  30d budget used
+availability       99.5%      2379     692       0.2908     58.16x           0.539%
+latency            95.0%      2380       0       0.0000       0.0x             0.0%
+[16:27:03] waiting for the alert to resolve
+[16:30:43] resolved at 2026-12-13T16:30:43Z
+{"requests": 5182, "by_status": {"201": 2666, "200": 1838, "503": 678}}
+[16:31:03] drill finished: /c/Users/ThinkPad/Pictures/mmvie-v3/weeks/week-3/repos/13-aws-sre-slo-lab/proof/phase2-cloud/logs/drill/postmortem.md

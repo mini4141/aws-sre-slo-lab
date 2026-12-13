@@ -1,0 +1,8 @@
+--- worker (EKS)
+{"ts": "2026-12-13T16:21:30.366Z", "level": "INFO", "logger": "worker", "msg": "check processed", "payment_id": "56a912b1-c66b-44a7-9824-c605ef9806ec"}
+--- Loki in the cluster: structured request logs
+request
+request
+request
+--- EKS control plane logs in CloudWatch Logs (api and audit, 1 day retention): newest streams
+kube-apiserver-audit-fac2b2e29652049e71829c610d8ee63e	kube-apiserver-audit-1c255ced3cfd41fe0ce446fdba843571	kube-apiserver-1c255ced3cfd41fe0ce446fdba843571	kube-apiserver-fac2b2e29652049e71829c610d8ee63e

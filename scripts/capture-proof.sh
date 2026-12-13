@@ -78,13 +78,16 @@ if [ "$MODE" = cloud ]; then
     aws sqs get-queue-attributes --queue-url "$QUEUE_URL" --attribute-names ApproximateNumberOfMessages ApproximateNumberOfMessagesNotVisible --output json
     echo; echo "results in S3:"; aws s3 ls "s3://$BUCKET/checks/" | wc -l
     echo; echo "three of them:"
-    for k in $(aws s3 ls "s3://$BUCKET/checks/" | head -3 | awk '{print $4}'); do aws s3 cp "s3://$BUCKET/checks/$k" - ; echo; done
+    for k in $(aws s3 ls "s3://$BUCKET/checks/" | awk 'NR<=3 {print $4}'); do
+      aws s3 cp "s3://$BUCKET/checks/$k" "$(winpath "$ROOT/.local/result.json")" --only-show-errors; cat .local/result.json; echo; done
     echo; echo "Lambda log lines (CloudWatch Logs /aws/lambda/aws-sre-slo-lab-checks):"
-    aws logs filter-log-events --log-group-name /aws/lambda/aws-sre-slo-lab-checks --filter-pattern '"check handled"' --max-items 5 --query 'events[].message' --output text | tr '\t' '\n'
+    aws logs filter-log-events --log-group-name /aws/lambda/aws-sre-slo-lab-checks --filter-pattern '"check handled"' --max-items 5 --query 'events[].message' --output json
     echo; echo "invocations in the last hour (CloudWatch metric):"
     aws cloudwatch get-metric-statistics --namespace AWS/Lambda --metric-name Invocations --dimensions Name=FunctionName,Value=aws-sre-slo-lab-checks \
       --start-time "$(date -u -d '-60 min' +%FT%TZ)" --end-time "$(date -u +%FT%TZ)" --period 3600 --statistics Sum --query 'Datapoints[0].Sum' --output text
   } 2>&1 | redact > "$P/logs/lambda-invoke.txt"
+  cp "$P/screenshots/cloud-01-slo.png" "$P/screenshots/01-cloud-slo.png"
+  cp "$P/screenshots/cloud-05-alertmanager-firing.png" "$P/screenshots/02-cloud-alert.png"
 fi
 
 if [ "$MODE" = local ]; then

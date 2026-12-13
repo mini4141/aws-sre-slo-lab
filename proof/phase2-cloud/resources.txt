@@ -1,4 +1,4 @@
-# 2026-12-13T16:15:31Z region ap-southeast-2, everything tagged Project=aws-sre-slo-lab
+# 2026-12-13T16:33:40Z region ap-southeast-2, everything tagged Project=aws-sre-slo-lab
 
 # terraform output (state local, not in git)
 app_role_arn = "arn:aws:iam::<account-id>:role/aws-sre-slo-lab-app"
@@ -47,19 +47,22 @@ ip-10-63-12-101.ap-southeast-2.compute.internal   t3.medium   v1.35.11-eks-ea69a
 +--------+-------------------+--------+------------+-----------+
 
 # ECR
-----------------------------------------------------------
-|                     DescribeImages                     |
-+-----------------------------------+-----------+--------+
-|              pushed               |  sizeMB   |  tag   |
-+-----------------------------------+-----------+--------+
-|  2026-12-13T23:12:43.241000+07:00 |  74497789 |  None  |
-|  2026-12-13T23:12:43.236000+07:00 |  1649     |  None  |
-|  2026-12-13T23:12:44.028000+07:00 |  74497789 |  1     |
-+-----------------------------------+-----------+--------+
+-------------------------------------------------------------
+|                      DescribeImages                       |
++-----------------------------------+-----------+-----------+
+|              pushed               |  sizeMB   |    tag    |
++-----------------------------------+-----------+-----------+
+|  2026-12-13T23:19:31.491000+07:00 |  1655     |  None     |
+|  2026-12-13T23:12:43.241000+07:00 |  74497789 |  None     |
+|  2026-12-13T23:19:31.480000+07:00 |  74498036 |  None     |
+|  2026-12-13T23:12:43.236000+07:00 |  1649     |  None     |
+|  2026-12-13T23:12:44.028000+07:00 |  74497789 |  1        |
+|  2026-12-13T23:19:32.175000+07:00 |  74498036 |  b29c31c  |
++-----------------------------------+-----------+-----------+
 
 # SQS, Lambda (CloudFormation stack aws-sre-slo-lab-async)
 {
-    "status": "CREATE_COMPLETE",
+    "status": "UPDATE_COMPLETE",
     "tags": [
         {
             "Key": "Project",
@@ -95,8 +98,8 @@ ip-10-63-12-101.ap-southeast-2.compute.internal   t3.medium   v1.35.11-eks-ea69a
 }
 
 # S3
-Total Objects: 1
-   Total Size: 809
+Total Objects: 2670
+   Total Size: 191046
 
 # CloudWatch log groups
 /aws/eks/aws-sre-slo-lab/cluster	1
