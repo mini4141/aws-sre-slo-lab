@@ -1,0 +1,97 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: aws-sre-slo-lab async checks - SQS queue `checks` and the Lambda that consumes it (lambda/checks.py).
+
+Parameters:
+  QueueName:
+    Type: String
+    Default: aws-sre-slo-lab-checks
+  ResultsBucket:
+    Type: String
+    Description: S3 bucket from Terraform; holds the code package and the check results
+  CodeKey:
+    Type: String
+    Description: S3 key of the zipped lambda/checks.py
+
+Resources:
+  DeadLetterQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Sub "${QueueName}-dlq"
+      MessageRetentionPeriod: 86400
+
+  ChecksQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: !Ref QueueName
+      VisibilityTimeout: 60
+      MessageRetentionPeriod: 86400
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt DeadLetterQueue.Arn
+        maxReceiveCount: 3
+
+  LogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/aws-sre-slo-lab-checks
+      RetentionInDays: 1
+
+  FunctionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: aws-sre-slo-lab-checks-fn
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: checks
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !Sub "${LogGroup.Arn}:*"
+              - Effect: Allow
+                Action: [sqs:ReceiveMessage, sqs:DeleteMessage, sqs:GetQueueAttributes]
+                Resource: !GetAtt ChecksQueue.Arn
+              - Effect: Allow
+                Action: s3:PutObject
+                Resource: !Sub "arn:aws:s3:::${ResultsBucket}/checks/*"
+
+  Function:
+    Type: AWS::Lambda::Function
+    DependsOn: LogGroup
+    Properties:
+      FunctionName: aws-sre-slo-lab-checks
+      Runtime: python3.12
+      Handler: checks.lambda_handler
+      MemorySize: 128
+      Timeout: 30
+      Role: !GetAtt FunctionRole.Arn
+      Code:
+        S3Bucket: !Ref ResultsBucket
+        S3Key: !Ref CodeKey
+      Environment:
+        Variables:
+          RESULTS_BUCKET: !Ref ResultsBucket
+      LoggingConfig:
+        LogGroup: !Ref LogGroup
+        LogFormat: JSON
+
+  QueueTrigger:
+    Type: AWS::Lambda::EventSourceMapping
+    Properties:
+      EventSourceArn: !GetAtt ChecksQueue.Arn
+      FunctionName: !Ref Function
+      BatchSize: 10
+      MaximumBatchingWindowInSeconds: 2
+
+Outputs:
+  QueueUrl:
+    Value: !Ref ChecksQueue
+  QueueArn:
+    Value: !GetAtt ChecksQueue.Arn
+  FunctionName:
+    Value: !Ref Function
