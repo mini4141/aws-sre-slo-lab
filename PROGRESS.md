@@ -1,6 +1,6 @@
 # Progress
 
-> Cloud window started 2026-12-13T15:57:09Z (terraform apply in `scripts/deploy.sh`); hard limit 2 h.
+> Cloud window started 2026-12-13T15:57:09Z (terraform apply in `scripts/deploy.sh`); hard limit 2 h. Destroyed and verified 2026-12-13T16:44Z (47 min).
 
 ## Baseline (before the project was built, 2026-12-13T15:09Z)
 
@@ -13,18 +13,18 @@
 
 ## Coverage matrix (SPECS section 2)
 
-- [ ] Terraform for AWS infrastructure: `infra/`, `phase2-cloud/resources.txt`
-- [ ] CloudFormation: `infra/cfn/async.yaml`, `logs/cfn-deploy.txt`
+- [x] Terraform for AWS infrastructure: `infra/`, `phase2-cloud/resources.txt`
+- [x] CloudFormation: `infra/cfn/async.yaml`, `logs/cfn-deploy.txt`
 - [x] EKS and Kubernetes, Helm: `charts/`, `logs/helm-lint.txt`
 - [x] SLOs and error budgets: `slo/`, `screenshots/01-slo.png`
 - [x] Burn-rate alerting: `observability/rules`, `logs/promtool-test.txt`
 - [x] Prometheus, Grafana, OpenTelemetry: `observability/`, `screenshots/02-grafana.png`
 - [x] Incident response drill, runbooks, postmortem: `runbooks/`, `scripts/chaos.sh`, `logs/postmortem.md`
 - [x] CI/CD with GitHub Actions and Jenkins: `.github/workflows`, `ci/Jenkinsfile`, `screenshots/03-ci.png`
-- [ ] Lambda and serverless pieces: `lambda/`, `logs/lambda-invoke.txt`
+- [x] Lambda and serverless pieces: `lambda/`, `logs/lambda-invoke.txt`
 - [x] PostgreSQL, Redis, RabbitMQ operations: `service/`, `charts/`, `logs/tests-python.txt`
 - [x] Python automation: `tools/`, `logs/budget-report.txt`
-- [ ] IAM and tagging basics: `infra/iam.tf`, `phase2-cloud/resources.txt`
+- [x] IAM and tagging basics: `infra/iam.tf`, `phase2-cloud/resources.txt`
 
 ## Phase 0: scaffold
 
@@ -39,13 +39,17 @@
 
 ## Phase 2: cloud (SPECS section 10)
 
-- [ ] `screenshots/01-cloud-slo.png`, `02-cloud-alert.png`
-- [ ] `logs/cloud-drill.txt`, `resources.txt`
+- [x] `screenshots/01-cloud-slo.png`, `02-cloud-alert.png`
+- [x] `logs/cloud-drill.txt`, `resources.txt`
 
 ## Phase 3: destroy (SPECS section 11)
 
-- [ ] `scripts/destroy.sh` and `scripts/verify-destroyed.sh` exit 0; output in `proof/phase3-destroy/`
+- [x] `scripts/destroy.sh` and `scripts/verify-destroyed.sh` exit 0; output in `proof/phase3-destroy/`
 
 ## Phase 4: write-up
 
-- [ ] `docs/PORTFOLIO.md`, README current, everything pushed
+- [x] `docs/PORTFOLIO.md`, README current, everything pushed
+
+## Notes
+
+- Phase 2: the first deploy stopped at the Lambda zip (Git Bash path given to Windows Python) and the first capture at the flow check (it looked for the local-only RabbitMQ `checks-async` queue). Both fixed in the scripts and redeployed in the same window.

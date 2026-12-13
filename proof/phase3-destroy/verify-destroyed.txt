@@ -1,0 +1,29 @@
+# 2026-12-13T16:44:26Z region ap-southeast-2, tag Project=aws-sre-slo-lab
+OK    EKS clusters: none
+OK    EC2 instances: none
+OK    EC2 instances (k8s): none
+OK    EBS volumes: none
+OK    EBS volumes (k8s): none
+OK    Classic load balancers: none
+OK    Load balancers (v2): none
+OK    RDS instances: none
+OK    RDS snapshots: none
+OK    ElastiCache clusters: none
+OK    Lambda functions: none
+OK    SQS queues: none
+OK    CloudFormation stacks: none
+OK    NAT gateways: none
+OK    Elastic IPs: none
+OK    ECR repositories: none
+OK    S3 buckets: none
+OK    VPCs: none
+OK    CloudWatch log groups: none
+
+# tagging API (can lag by minutes; each billable type is confirmed above by a direct describe call)
+arn:aws:ec2:ap-southeast-2:<account-id>:volume/vol-0f72172e1a02da35c
+arn:aws:ec2:ap-southeast-2:<account-id>:instance/i-09b2ad9d8a711fff9
+
+# non-billable leftovers (IAM roles, should be none)
+IAM roles: none
+
+RESULT: nothing billable left
